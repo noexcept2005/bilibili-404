@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>出错啦！ - bilibili.com</title>
+  <style>
+    body {
+      margin: 0;
+      background: #eff0f1;
+      font-family: Arial, "Microsoft YaHei", sans-serif;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 20px auto;
+      padding-bottom: 40px;
+      border-radius: 10px;
+      background: #fdfdfd;
+      text-align: center;
+    }
+
+    .sign,
+    .comic {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+
+    .comic {
+      margin-top: clamp(36px, 11.2vw, 110px);
+      margin-bottom: 24px;
+    }
+
+    button {
+      display: block;
+      min-width: 120px;
+      height: 40px;
+      margin-inline: auto;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 4px;
+      background: #00a1d6;
+      color: #fff;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00b5e5;
+    }
+
+    @media (max-width: 1012px) {
+      main {
+        margin-inline: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main aria-label="404 页面">
+    <img class="sign" src="very_sorry.png" width="980" height="211"
+      alt="肥肠抱歉，你要找的页面不见了">
+    <button type="button" id="go-back">返回上一页</button>
+    <img class="comic" id="comic" alt="哔哩哔哩漫画">
+    <button type="button" id="change-comic">换一张</button>
+  </main>
+  <script>
+    const comicCount = 10;
+    const comic = document.getElementById("comic");
+    let currentComic = Math.floor(Math.random() * comicCount) + 1;
+    comic.src = `comic_${currentComic}.png`;
+
+    document.getElementById("change-comic").addEventListener("click", () => {
+      const nextComic = Math.floor(Math.random() * (comicCount - 1)) + 1;
+      currentComic = nextComic >= currentComic ? nextComic + 1 : nextComic;
+      comic.src = `comic_${currentComic}.png`;
+    });
+
+    document.getElementById("go-back").addEventListener("click", () => {
+      history.back();
+    });
+  </script>
+</body>
+</html>

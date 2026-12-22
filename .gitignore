@@ -1,0 +1,8 @@
+.claude/
+.vs/
+build/
+tmp/
+*.zip
+*.exe
+*.pdb
+*.log
